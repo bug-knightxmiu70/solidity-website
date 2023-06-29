@@ -1,6 +1,10 @@
 import path from 'path'
 import matter from 'gray-matter'
-import { getPostParamsFromFilename, getSlicedContent } from '@/utils'
+import {
+  getPostParamsFromFilename,
+  getSlicedContent,
+  sanitizePostPreviewContent,
+} from '@/utils'
 import {
   BLOG_POSTS_DIR,
   MATTER_OPTIONS,
@@ -30,7 +34,7 @@ export const getPostsDataForPage = (
       : ''
     return {
       frontmatter,
-      content: getSlicedContent(content),
+      content: sanitizePostPreviewContent(getSlicedContent(content)),
       url,
     } as BlogPostProps
   })
